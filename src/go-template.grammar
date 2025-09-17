@@ -1,0 +1,23 @@
+@top Template { (directive | Text)* }
+
+directive {
+  Insert
+}
+
+Insert {
+  "{{"
+    identifier
+    string
+  "}}"
+}
+
+
+@tokens {
+  
+  string { ("'" (![\\'] | "\\" _)* "'"?) | ("\"" (![\\"] | "\\" _)* "\""?) }
+
+  identifier { "."@asciiLetter* }
+ 
+  Text { ![{] Text? | "{" (@eof | ![{] Text?) }
+
+}
